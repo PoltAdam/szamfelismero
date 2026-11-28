@@ -15,7 +15,20 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python train.py
+python predict.py
 ```
+
+## Saját számjegyképek felismerése
+
+A `predict.py` indításkor betölti a projekt gyökerében lévő `knn_model.joblib`
+modellt; ha ez hiányzik, előbb futtasd a `python train.py` parancsot. A
+program ciklusban PNG-fájl útvonalát kéri: a projekt gyökeréhez viszonyított
+relatív útvonalat vagy idézőjelek közé tett Windows-útvonalat is megadhatsz.
+Üres Enterrel kiléphetsz. A kép legyen fehér hátterű, fekete számjeggyel; a
+szkript szürkeárnyalatossá alakítja, invertálja, körbevágja és aránytartóan
+8×8-as képre méretezi, majd a 0–16-os intenzitástartományban a kNN-modellnek
+adja át. Sikertelen vagy üres képnél hibaüzenetet ír ki, és folytatja a
+bemenetkérést.
 
 ## Kimenetek
 
