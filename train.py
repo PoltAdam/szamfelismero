@@ -82,7 +82,7 @@ def main():
 
     models = {
         "kNN": KNeighborsClassifier(n_neighbors=3),
-        "SVC": SVC(),
+        "SVC": SVC(probability=True, random_state=42),
     }
     results = []
     predictions_by_model = {}
@@ -106,6 +106,7 @@ def main():
         writer.writerows(results)
 
     joblib.dump(models["kNN"], PROJECT_ROOT / "knn_model.joblib")
+    joblib.dump(models["SVC"], PROJECT_ROOT / "svc_model.joblib")
     save_confusion_matrix(y_test, predictions_by_model["kNN"])
     save_demo_sample(images_test[0], int(y_test[0]))
 

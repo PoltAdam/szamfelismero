@@ -2,3 +2,4 @@
 __pycache__/
 *.py[cod]
 /knn_model.joblib
+/svc_model.joblib

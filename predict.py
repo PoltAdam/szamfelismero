@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 import joblib
 import numpy as np
@@ -6,7 +7,8 @@ from PIL import Image, ImageOps
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-MODEL_PATH = PROJECT_ROOT / "knn_model.joblib"
+KNN_MODEL_PATH = PROJECT_ROOT / "knn_model.joblib"
+SVC_MODEL_PATH = PROJECT_ROOT / "svc_model.joblib"
 
 
 def prepare_image(image_path):
@@ -31,13 +33,20 @@ def prepare_image(image_path):
     return pixels * (16.0 / 255.0)
 
 
+def probability_for_prediction(model, image, prediction):
+    class_index = np.flatnonzero(model.classes_ == prediction)[0]
+    return model.predict_proba(image)[0, class_index]
+
+
 def main():
-    if not MODEL_PATH.is_file():
-        print("Nem található a knn_model.joblib. Először futtasd a train.py-t.")
+    sys.stdout.reconfigure(encoding="utf-8")
+    if not KNN_MODEL_PATH.is_file() or not SVC_MODEL_PATH.is_file():
+        print("Hiányzik valamelyik modell. Először futtasd a train.py-t.")
         return
 
     try:
-        model = joblib.load(MODEL_PATH)
+        knn_model = joblib.load(KNN_MODEL_PATH)
+        svc_model = joblib.load(SVC_MODEL_PATH)
     except (OSError, EOFError, ValueError) as error:
         print(f"A modell betöltése nem sikerült: {error}")
         return
@@ -64,8 +73,24 @@ def main():
 
         try:
             image = prepare_image(image_path)
-            prediction = model.predict(image)[0]
-            print(f"{image_path.name}: a modell tippje: {prediction}")
+            knn_prediction = knn_model.predict(image)[0]
+            svc_prediction = svc_model.predict(image)[0]
+            knn_probability = probability_for_prediction(
+                knn_model, image, knn_prediction
+            )
+            svc_probability = probability_for_prediction(
+                svc_model, image, svc_prediction
+            )
+            print(
+                f"{image_path.name}: kNN tippje: {knn_prediction}, "
+                f"szavazati arány: {knn_probability:.1%}"
+            )
+            print(
+                f"{image_path.name}: SVC tippje: {svc_prediction}, "
+                f"becsült valószínűség: {svc_probability:.1%}"
+            )
+            if knn_prediction != svc_prediction:
+                print("Figyelem: a két modell tippje eltér.")
         except (OSError, ValueError, Image.DecompressionBombError) as error:
             print(f"{image_path.name}: nem sikerült feldolgozni a képet: {error}")
 
