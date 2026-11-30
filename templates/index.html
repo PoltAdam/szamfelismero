@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kézzel írott számjegyek felismerése</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+    <main class="page">
+        <section class="drawing-panel panel" aria-label="Rajzfelület">
+            <div class="canvas-wrap">
+                <canvas id="drawing-canvas" width="800" height="640"
+                        aria-label="Rajzolj ide egy számjegyet"></canvas>
+                <div id="canvas-placeholder" class="canvas-placeholder">
+                    <strong>Rajzfelület</strong>
+                    <span>Rajzolj egy számjegyet 0 és 9 között.</span>
+                </div>
+            </div>
+            <div class="drawing-actions">
+                <button id="continuous-toggle" class="toggle-button" type="button"
+                        role="switch" aria-checked="false">
+                    <span class="toggle-indicator" aria-hidden="true"></span>
+                    <span>Folyamatos felismerés</span>
+                    <span id="toggle-state" class="toggle-state">Ki</span>
+                </button>
+                <button id="clear-button" class="button" type="button">Törlés</button>
+                <button id="recognize-button" class="button" type="button" disabled>
+                    Felismerés
+                </button>
+            </div>
+        </section>
+
+        <aside class="side-panel">
+            <section class="instructions panel">
+                <h1>Használati útmutató</h1>
+                <p>Rajzolj fekete vonallal egy számjegyet, majd kérj felismerést. A példák azonnal lefutnak.</p>
+                <div class="example-buttons">
+                    <button class="button" type="button" data-example="1">Példa 1</button>
+                    <button class="button" type="button" data-example="2">Példa 2</button>
+                </div>
+            </section>
+
+            <section class="model-panel panel">
+                <h2>Modellek és teszteredmények</h2>
+                <p class="dataset-name">Adathalmaz: <strong>scikit-learn Digits</strong></p>
+                <dl class="metric-list">
+                    <div class="metric-row">
+                        <dt>kNN tesztpontossága</dt>
+                        <dd>{% if metrics.get('kNN') is not none %}{{ '%.2f'|format(metrics.get('kNN') * 100) }}%{% else %}—{% endif %}</dd>
+                    </div>
+                    <div class="metric-row">
+                        <dt>SVC tesztpontossága</dt>
+                        <dd>{% if metrics.get('SVC') is not none %}{{ '%.2f'|format(metrics.get('SVC') * 100) }}%{% else %}—{% endif %}</dd>
+                    </div>
+                </dl>
+                {% if model_error %}<p class="model-message">{{ model_error }}</p>{% endif %}
+            </section>
+        </aside>
+
+        <section class="preview-panel">
+            <h2>Előfeldolgozott kép</h2>
+            <div class="preview-box panel">
+                <p id="preview-placeholder" class="empty-preview" aria-hidden="true"></p>
+                <canvas id="preview-canvas" width="8" height="8"
+                        aria-label="A modellek 8×8-as bemeneti képe" hidden></canvas>
+            </div>
+            <p class="preview-caption">Ezt látja mindkét modell.</p>
+        </section>
+
+        <section class="results-panel panel" aria-live="polite" aria-label="Eredmények">
+            <h2>Eredmények</h2>
+            <div class="result-row">
+                <div>
+                    <span class="result-model">kNN tippje</span>
+                    <strong id="knn-prediction" class="prediction">—</strong>
+                </div>
+                <div class="confidence">
+                    <span>Szavazati arány</span>
+                    <strong id="knn-confidence">—</strong>
+                </div>
+            </div>
+            <div class="result-row">
+                <div>
+                    <span class="result-model">SVC tippje</span>
+                    <strong id="svc-prediction" class="prediction">—</strong>
+                </div>
+                <div class="confidence">
+                    <span>Becsült valószínűség</span>
+                    <strong id="svc-confidence">—</strong>
+                </div>
+            </div>
+            <p id="status-message" class="status-message" role="status"></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -2,40 +2,14 @@ from pathlib import Path
 import sys
 
 import joblib
-import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
+
+from recognition import prepare_image, probability_for_prediction
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 KNN_MODEL_PATH = PROJECT_ROOT / "knn_model.joblib"
 SVC_MODEL_PATH = PROJECT_ROOT / "svc_model.joblib"
-
-
-def prepare_image(image_path):
-    with Image.open(image_path) as source_image:
-        if source_image.format != "PNG":
-            raise ValueError("A megadott fájl nem PNG-formátumú.")
-        digit = ImageOps.invert(source_image.convert("L"))
-
-    bounds = digit.getbbox()
-    if bounds is None:
-        raise ValueError("Nem található számjegy a képen; a kép üres vagy fehér.")
-
-    cropped = digit.crop(bounds)
-    resized = ImageOps.contain(
-        cropped, (8, 8), method=Image.Resampling.LANCZOS
-    )
-    centered = Image.new("L", (8, 8), 0)
-    position = ((8 - resized.width) // 2, (8 - resized.height) // 2)
-    centered.paste(resized, position)
-
-    pixels = np.asarray(centered, dtype=np.float32).reshape(1, 64)
-    return pixels * (16.0 / 255.0)
-
-
-def probability_for_prediction(model, image, prediction):
-    class_index = np.flatnonzero(model.classes_ == prediction)[0]
-    return model.predict_proba(image)[0, class_index]
 
 
 def main():

@@ -19,6 +19,21 @@ python train.py
 python predict.py
 ```
 
+## Helyi webfelület
+
+A két meglévő modellt használó felület indítása a projekt gyökeréből, PyCharm
+termináljában vagy PowerShellben:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+Ezután nyisd meg a `http://127.0.0.1:5000` címet. A webapp nem tanít modellt;
+ha valamelyik modellfájl hiányzik, előbb futtasd a `train.py`-t. A folyamatos
+mód fél másodpercenként frissít, a példagombok pedig azonnal felismerik a
+`sajat_szamok/sajat_1.png` és `sajat_szamok/sajat_2.png` fájlokat.
+
 ## Saját számjegyképek felismerése
 
 A `predict.py` induláskor egyszer betölti a projekt gyökerében lévő
