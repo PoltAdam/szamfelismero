@@ -12,20 +12,16 @@ teszthalmazt kizárólag kiértékelésre használjuk.
 A projekt gyökeréből futtasd:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python train.py
-python predict.py
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe train.py
 ```
 
 ## Helyi webfelület
 
-A két meglévő modellt használó felület indítása a projekt gyökeréből, PyCharm
-termináljában vagy PowerShellben:
+A projekt gyökeréből futtasd:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -34,21 +30,20 @@ ha valamelyik modellfájl hiányzik, előbb futtasd a `train.py`-t. A folyamatos
 mód fél másodpercenként frissít, a példagombok pedig azonnal felismerik a
 `sajat_szamok/sajat_1.png` és `sajat_szamok/sajat_2.png` fájlokat.
 
-## Saját számjegyképek felismerése
+## Helyi terminálfelület 
 
-A `predict.py` induláskor egyszer betölti a projekt gyökerében lévő
-`knn_model.joblib` és `svc_model.joblib` modelleket; ha bármelyik hiányzik,
-előbb futtasd a `python train.py` parancsot. A program ciklusban PNG-fájl
+A projekt gyökeréből futtasd:
+
+```powershell
+.\.venv\Scripts\python.exe predict.py
+```
+
+A `predict.py` induláskor egyszer betölti a projekt gyökerében lévő modelleket, ha bármelyik hiányzik,
+előbb futtasd a `train.py`-t parancsot. A program ciklusban PNG-fájl
 útvonalát kéri: a projekt gyökeréhez viszonyított relatív útvonalat vagy
 idézőjelek közé tett Windows-útvonalat is megadhatsz. Üres Enterrel
-kiléphetsz. A kép legyen fehér hátterű, fekete számjeggyel; a szkript egyszer
-szürkeárnyalatossá alakítja, invertálja, körbevágja és aránytartóan 8×8-as
-képre méretezi, majd a 0–16-os intenzitástartományban mindkét modellnek
-átadja. Modellként kiírja a tippet és a hozzá tartozó becslést: a kNN-nél a
-szavazati arányt, az SVC-nél a becsült valószínűséget. Az utóbbiak pontosan a
-`predict()` által adott címke `predict_proba()` oszlopából származnak. Eltérő
-tippek esetén erre külön figyelmeztet. Sikertelen vagy üres képnél
-hibaüzenetet ír ki, és folytatja a bemenetkérést.
+kiléphetsz. A kép legyen fehér hátterű, fekete számjeggyel
+
 
 ## Kimenetek
 
@@ -61,10 +56,14 @@ hibaüzenetet ír ki, és folytatja a bemenetkérést.
   a szkript minden futtatáskor újragenerál. Mindkét fájlt a `.gitignore`
   kizárja.
 
-## A kiértékelés röviden
 
-A rétegzett felosztás megőrzi a számjegyosztályok arányát mindkét részhalmazban.
-A kNN minden tesztképet a tanítóképek közül kiválasztott három legközelebbi
-szomszéd címkéje alapján sorol be. A tévesztési mátrix sorai a valódi, oszlopai
-a becsült számjegyeket jelölik; az átlóban a helyes felismerések vannak, az
-átlón kívüli cellák pedig a két számjegy közötti tévesztéseket mutatják.
+## Működés
+#### Előfeldolgozás
+A szkript egyszer szürkeárnyalatossá alakítja a bevitt png file-t, invertálja, körbevágja és aránytartóan 8×8-as
+képre méretezi, majd a 0–16-os intenzitástartományban mindkét modellnek
+átadja. 
+#### Adatfeldolgozás
+A kapott 8×8-as képeket a modellek kiértékelik.
+#### megjelenítés
+Modellként kiírja a tippet és a hozzá tartozó becslést: a kNN-nél a
+szavazati arányt, az SVC-nél a becsült valószínűséget. 

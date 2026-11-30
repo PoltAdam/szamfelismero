@@ -224,22 +224,27 @@ volt. MNIST-et és `SGDClassifier`-t nem használtam.
 
 ## Saját ellenőrzésem és módosításaim 
 
-### 1.prompt után:
+### 1.commit:
 - Kézzel futtattam a train.py-t sikeresen lefutott.
 
-### 2.prompt után:
+### 2.commit:
 - Létrehoztam a sajat_szamok könyvtárat és feltöltöttem saját számokkal.
 - Kézzel futtattam a predict.py-t sikeresen elindul. 
 - sajat_2.png-re 7-et, sajat_9.png-re 5-öt predictel, a többit jól tippeli.
 - Helytelen fileformátumra és elérési útvonalra hibát dob és újat kér.
 - Üres elérési útra kilép.
 
-### 3.prompt után:
+### 3.commit:
 - leteszetltem az összes képet a sajat_szamok könyvtárban.
 - kiírja mind a két modell tippjét és a válasz "magabiztosságát" is.
 - kNN modell: 7/10 pontos tipp a saját számaimra.
 - SVC modell: 8/10 pontos tipp a saját számaimra.
 
-### 4.prompt után:
+### 4.commit:
 - Leteszteltem a weboltal összesz funkcióját, úgy működnek ahogy szeretném.
 - Kézzel finomítottam a ceruza méretét az oldalon.
+
+### 5.commit:
+- Leteszteltem a githubra feltöltött file-ok használhatóságát.
+- Pontosítottam a README.md-ben szereplő utasításokat.
+- Dokumentációt rendezettebé tettem.
